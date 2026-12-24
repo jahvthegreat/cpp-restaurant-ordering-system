@@ -1,0 +1,9 @@
+# Compiler output and local debug files
+*.o
+*.obj
+*.exe
+*.dSYM/
+a.out
+.DS_Store
+/restaurant-ordering-cpp/restaurant
+/restaurant-ordering-cpp/bill_*.txt

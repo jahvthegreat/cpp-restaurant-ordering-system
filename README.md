@@ -1,48 +1,46 @@
-# Restaurant Ordering & Billing System (C++)
+# Restaurant Ordering System
 
-A console-based C++ restaurant ordering application developed as a multi-milestone academic project.
+A **C++17** checkout application that loads food and drink menus from CSV files. A cashier can customize items, review the bill with 13% tax and save a numbered receipt before starting the next order.
 
-## Features
+## A sample order
 
-- Navigate a main menu and separate food/drink ordering menus
-- View food and drink menus loaded from CSV files
-- Choose adult/child food portions and drink sizes
-- Add optional special instructions to food orders
-- Create and display an itemized bill with 13% tax
-- Save numbered bills to text files and begin a new bill
-- Confirm exit when an unfinished bill is present
+An adult veggie burger costs $14.50. The base price for coffee is $5.00, and a medium costs 75% of that price. Here's the bill the program saved for this order.
 
-## Technologies and concepts
+```text
+Bill # 001 =============================
+Veggie Burger...............Adult  14.50
+Coffee......................MID..   3.75
+                     Total:           18.25
+                     Tax:               2.37
+                     Total+Tax:       20.62
+========================================
+```
 
-C++17, object-oriented programming, inheritance and virtual methods, dynamic memory management, copy constructors and assignment operators, file streams, and input validation.
+## Build and run
 
-## Compile and run
-
-Requires a C++17 compiler (for example, Clang++ or G++). From this project's root directory:
+Start in the repository root with a C++17 compiler. You can use `clang++` in place of `g++`.
 
 ```bash
-clang++ -std=c++17 -Wall -Wextra -pedantic main.cpp Billable.cpp Drink.cpp Food.cpp Menu.cpp Ordering.cpp Utils.cpp -o restaurant
+cd restaurant-ordering-cpp
+g++ -std=c++17 -Wall -Wextra -pedantic \
+  main.cpp Billable.cpp Drink.cpp Food.cpp Menu.cpp Ordering.cpp Utils.cpp \
+  -o restaurant
 ./restaurant
 ```
 
-Run from the project folder because `foods.csv` and `drinks.csv` are loaded using relative paths. The program creates numbered `bill_###.txt` files in the current directory.
+Run the program from this directory so it can read [foods.csv](restaurant-ordering-cpp/foods.csv) and [drinks.csv](restaurant-ordering-cpp/drinks.csv).
 
-## Project structure
+1. Choose **Order**, then **Food**, **Veggie Burger** and **Adult**. Enter a special instruction such as `No onions` or press Enter to skip it.
+2. Choose **Drink**, **Coffee** and **Medium**. Enter `0` to return to the main menu.
+3. Choose **Print Bill** to review the total. Special instructions appear on screen.
+4. Choose **Start a New Bill** to save `bill_001.txt` and clear the order. Enter `0` to exit.
 
-- `main.cpp` - application flow and menu choices
-- `Menu.*` - interactive menus
-- `Ordering.*` - loading items, ordering, billing, saving bills
-- `Billable.*` - shared abstract interface for billable items
-- `Food.*`, `Drink.*` - item-specific choices and pricing
-- `Utils.*` - utility functions
-- `foods.csv`, `drinks.csv` - sample menu data
+Bill numbering restarts at 001 each time the application launches. Move any receipts you want to keep before running it again.
 
-## Milestones
+## How pricing works
 
-The application was developed over five milestones: menu items, interactive navigation, billable food/drink types, ordering/billing features, then final application integration.
+[Ordering.cpp](restaurant-ordering-cpp/Ordering.cpp) stores food and drinks on one bill through the [Billable interface](restaurant-ordering-cpp/Billable.h). Each item calculates its own price. A child portion costs half the base price in [Food.cpp](restaurant-ordering-cpp/Food.cpp), while [Drink.cpp](restaurant-ordering-cpp/Drink.cpp) applies a multiplier for the selected size.
 
-## Notes
+The checkout loop asks each item for its price, then applies the [tax rate](restaurant-ordering-cpp/constants.h) to the subtotal. The same printing function writes to the terminal and to the receipt file.
 
-This is an academic learning project. Before making it public, confirm that publishing assignment solutions is permitted by the course/instructor. The portfolio copy omits personal student identifiers and compiled/debug artifacts.
-
-This portfolio copy includes small build and reliability fixes: the missing `<limits>` include, consistent trailing newlines in CSV files, safe deletion of bill items when none were ordered, simplified self-assignment checking, and removal of redundant constructor initializers. The application has been smoke-tested for food ordering, drink ordering, displaying/saving a bill, and clean exit, but is not exhaustively tested.
+Developed over five milestones as C++ coursework at Seneca Polytechnic.
